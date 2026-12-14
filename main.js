@@ -207,6 +207,25 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
   }
 
+  /* ================= Subject jump: mark the section in view ================= */
+  var topicJumps = document.querySelectorAll('.topic-jump a[href^="#"]');
+  var topicSections = document.querySelectorAll('.anchor[id]');
+  if (topicJumps.length && topicSections.length && 'IntersectionObserver' in window) {
+    var setCurrent = function (id) {
+      topicJumps.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setCurrent(entry.target.id);
+      });
+    }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+    topicSections.forEach(function (el) { spy.observe(el); });
+    if (location.hash) setCurrent(location.hash.slice(1));
+  }
+
   /* ================= Video facades: click to play ================= */
   document.addEventListener('click', function (e) {
     var embed = e.target.closest('.video-embed[data-yt]');

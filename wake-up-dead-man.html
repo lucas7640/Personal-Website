@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("lux-theme") === "red-rising") {
+      document.documentElement.setAttribute("data-theme", "red-rising");
+    }
+  } catch (e) {}
+})();
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wake Up Dead Man’s Perfect Reality Depiction - Lux is the Way</title>
+<meta name="description" content="Christianity and atheism, side by side, in Wake Up Dead Man." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Red Rising">
+  <span class="theme-toggle__sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+  <span class="theme-toggle__star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 2.4l1.6 5h5.3l-4.3 3.2 1.6 5.1L12 12.6 7.8 15.7l1.6-5.1L5.1 7.4h5.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+  <span class="theme-toggle__label"></span>
+</button>
+<script>
+(function () {
+  var b = document.getElementById("themeToggle");
+  if (!b) return;
+  var rising = document.documentElement.getAttribute("data-theme") === "red-rising";
+  b.setAttribute("aria-pressed", rising ? "true" : "false");
+  b.setAttribute("aria-label", rising ? "Switch to Dune" : "Switch to Red Rising");
+})();
+</script>
+
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#crest" /></svg> Lux is the Way</a>
+    <nav>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="scripts.html" class="is-active">Essays</a></li>
+        <li><a href="art.html">Drawings</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<article class="article">
+  <div class="container">
+    <a class="back-link" href="scripts.html#metaphysics">All essays</a>
+    <div class="article__meta"><span>Metaphysics</span></div>
+    <h1>Wake Up Dead Man’s Perfect Reality Depiction</h1>
+    <div class="article__body">
+      <p>Wake Up dead man includes the perspectives of the main two theologies of western society, Christianity and Atheism. It depicts the reality of the world we live in. As I was watching I thought it was gonna be a christian movie, then I thought it was going to be a hollywood mockery of christianity, and finally I realised they didn&#x27;t force you into anything they brought them all to the table and let you decide.</p>
+      <p>And this is how our reality is. We perceive the world through our eyes only. Through our nature and nurture. Through our religious or nonreligious upbringing, through our experiences with people that represented certain ways of livings, through our trauma with certain ideologies, and with our bliss from our individual places of comfort.</p>
+      <p>The reality we see and experience is completely different and massively unique from anyone else. At the end of the day, there will never be one religion or one ideology that everyone will hold too and being completely unified in and how great is that. How great it is that every one is so different. Without the atheist, christians would not have a world of fleshly living to compare to and people to save with God’s grace. And without christians, atheists would not have fools that believe in the impossible so that they would have intellectual superiority and self autonomy to feel grounded in.</p>
+      <p>To wrap this up we live in an experience that is filled with these differences in our perception of reality. The objective universe is viewed differently in our subjective point of views, and humanity has tried for all of its existence to try to converge our individual perspectives into a common ground.</p>
+      <p>This movie makes you uncomfortable at times no matter your ideology. But at the end when all is well and done, it&#x27;s easy. Both exist and always will exist. They work perfectly. To each their own. We have our free will to choose and that is our burden but also our greatest gift.</p>
+    </div>
+  </div>
+</article>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><div class="footer__brand">Lux is the Way</div><p class="footer__motto">Stone by stone.</p></div>
+    <ul class="footer__links">
+      <li><a href="videos.html">Videos</a></li><li><a href="scripts.html">Essays</a></li>
+      <li><a href="art.html">Drawings</a></li><li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crest" viewBox="0 0 100 100">
+    <g fill="none" stroke="#c79a4b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 22 L50 70" />
+      <path d="M50 11 L54.5 23 L45.5 23 Z" fill="#c79a4b" stroke="none" />
+      <path d="M50 34 C34 30 22 34 10 30 C24 40 30 44 30 52 C38 47 44 47 50 50" />
+      <path d="M50 34 C66 30 78 34 90 30 C76 40 70 44 70 52 C62 47 56 47 50 50" />
+      <path d="M50 48 C40 50 32 54 24 52 C32 58 38 60 40 66 C44 62 48 62 50 64" />
+      <path d="M50 48 C60 50 68 54 76 52 C68 58 62 60 60 66 C56 62 52 62 50 64" />
+      <path d="M50 64 L44 80 M50 64 L50 82 M50 64 L56 80" />
+    </g>
+  </symbol>
+</svg>
+
+<script src="main.js" defer></script>
+</body>
+</html>

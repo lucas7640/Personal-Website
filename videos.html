@@ -1,16 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("lux-theme") === "red-rising") {
+      document.documentElement.setAttribute("data-theme", "red-rising");
+    }
+  } catch (e) {}
+})();
+</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Videos - Lux is the Way</title>
-<meta name="description" content="Film and video work by Lucas - and the YouTube channel." />
+<meta name="description" content="Videos from Lux is the Way, grouped into Physics, Metaphysics, and Sci-Fi." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Red Rising">
+  <span class="theme-toggle__sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+  <span class="theme-toggle__star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 2.4l1.6 5h5.3l-4.3 3.2 1.6 5.1L12 12.6 7.8 15.7l1.6-5.1L5.1 7.4h5.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+  <span class="theme-toggle__label"></span>
+</button>
+<script>
+(function () {
+  var b = document.getElementById("themeToggle");
+  if (!b) return;
+  var rising = document.documentElement.getAttribute("data-theme") === "red-rising";
+  b.setAttribute("aria-pressed", rising ? "true" : "false");
+  b.setAttribute("aria-label", rising ? "Switch to Dune" : "Switch to Red Rising");
+})();
+</script>
+
 
 <header class="nav">
   <div class="container nav__inner">
@@ -30,92 +55,59 @@
 
 <section class="page-head">
   <div class="container">
-    <p class="eyebrow eyebrow--center">The First Wing</p>
+    <p class="eyebrow eyebrow--center">The Channel</p>
     <h1>Videos</h1>
-    <p>Moving pictures and the stories behind them. New work lands on the channel.</p>
+    <p>Films from Lux is the Way, shelved by subject. A video can stand alone. A written companion appears only when one exists.</p>
     <div class="btn-row"><a class="btn btn--ghost" href="https://www.youtube.com/@LuxistheWay" target="_blank" rel="noopener">Visit the channel</a></div>
   </div>
 </section>
 
+<div class="topic-bar">
+  <div class="container">
+    <nav class="topic-jump" aria-label="Video subjects">
+      <a href="#physics">Physics</a>
+      <a href="#metaphysics">Metaphysics</a>
+      <a href="#sci-fi">Sci-Fi</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Add a video by copying a .video-card into the right subject.
+     Set data-yt, the thumbnail, and the title to the YouTube video.
+     Add a "Read the essay" link only when an essay page exists for it. -->
+
 <section class="section">
   <div class="container">
-    <!-- To embed a real film, replace the placeholder block with:
-         <div class="video-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID"
-              title="…" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe></div>
-         (VIDEO_ID is the part after watch?v= in the YouTube URL) -->
+    <div class="section__head anchor reveal" id="physics">
+      <p class="eyebrow">Physics</p>
+      <h2>Physics</h2>
+      <p>The physical universe — its timeline, the idea of a time machine, and what quantum physics does to fate and free will.</p>
+    </div>
     <div class="video-grid">
       <div class="video-card reveal">
         <div class="video-embed" data-yt="3oYBHT8WW_U">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=3oYBHT8WW_U" target="_blank" rel="noopener" aria-label="Play: Simple and Detailed Science Timeline of the Universe">
-            <img src="https://i.ytimg.com/vi/3oYBHT8WW_U/hqdefault.jpg" alt="Simple and Detailed Science Timeline of the Universe" loading="lazy" />
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=3oYBHT8WW_U" target="_blank" rel="noopener" aria-label="Play: Simple Science Timeline of The Universe">
+            <img src="https://i.ytimg.com/vi/3oYBHT8WW_U/hqdefault.jpg" alt="Simple Science Timeline of The Universe" loading="lazy" />
             <span class="play" aria-hidden="true">&#9654;</span>
           </a>
         </div>
-        <div class="video-card__body"><h3>Simple and Detailed Science Timeline of the Universe</h3><p>From Time Zero to life on Earth</p></div>
-      </div>
-      <div class="video-card reveal">
-        <div class="video-embed" data-yt="rssHqGMmfag">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=rssHqGMmfag" target="_blank" rel="noopener" aria-label="Play: Fact vs Truth | Science, Philosophy, and Philosophy of Science">
-            <img src="https://i.ytimg.com/vi/rssHqGMmfag/hqdefault.jpg" alt="Fact vs Truth | Science, Philosophy, and Philosophy of Science" loading="lazy" />
-            <span class="play" aria-hidden="true">&#9654;</span>
-          </a>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Physics</span></div>
+          <h3>Simple Science Timeline of The Universe</h3>
+          <a class="video-card__essay" href="universe-timeline.html">Read the essay</a>
         </div>
-        <div class="video-card__body"><h3>Fact vs Truth: Science, Philosophy, and Philosophy of Science</h3><p>Companion to the essay</p></div>
-      </div>
-      <div class="video-card reveal">
-        <div class="video-embed" data-yt="-BV7X48p36c">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=-BV7X48p36c" target="_blank" rel="noopener" aria-label="Play: Dune's Wilderness Survival Tactics">
-            <img src="https://i.ytimg.com/vi/-BV7X48p36c/hqdefault.jpg" alt="Dune's Wilderness Survival Tactics" loading="lazy" />
-            <span class="play" aria-hidden="true">&#9654;</span>
-          </a>
-        </div>
-        <div class="video-card__body"><h3>Dune's Wilderness Survival Tactics</h3><p>Companion to the essay</p></div>
-      </div>
-      <div class="video-card reveal">
-        <div class="video-embed" data-yt="VS6x4daJ5P0">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=VS6x4daJ5P0" target="_blank" rel="noopener" aria-label="Play: Duncan's New Abilities and Dune Philosophy">
-            <img src="https://i.ytimg.com/vi/VS6x4daJ5P0/hqdefault.jpg" alt="Duncan's New Abilities and Dune Philosophy" loading="lazy" />
-            <span class="play" aria-hidden="true">&#9654;</span>
-          </a>
-        </div>
-        <div class="video-card__body"><h3>Duncan's New Abilities and Dune Philosophy</h3><p>Companion to the essay</p></div>
-      </div>
-      <div class="video-card reveal">
-        <div class="video-embed" data-yt="r0fDBZS5yHw">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=r0fDBZS5yHw" target="_blank" rel="noopener" aria-label="Play: The Game of the Institute">
-            <img src="https://i.ytimg.com/vi/r0fDBZS5yHw/hqdefault.jpg" alt="The Game of the Institute" loading="lazy" />
-            <span class="play" aria-hidden="true">&#9654;</span>
-          </a>
-        </div>
-        <div class="video-card__body"><h3>The Game of the Institute</h3><p>Companion to the essay</p></div>
       </div>
       <div class="video-card reveal">
         <div class="video-embed" data-yt="ktAmV1KhWEw">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=ktAmV1KhWEw" target="_blank" rel="noopener" aria-label="Play: New video">
-            <img src="https://i.ytimg.com/vi/ktAmV1KhWEw/hqdefault.jpg" alt="New video" loading="lazy" />
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=ktAmV1KhWEw" target="_blank" rel="noopener" aria-label="Play: Digital Time Machines">
+            <img src="https://i.ytimg.com/vi/ktAmV1KhWEw/hqdefault.jpg" alt="Digital Time Machines" loading="lazy" />
             <span class="play" aria-hidden="true">&#9654;</span>
           </a>
         </div>
-        <div class="video-card__body"><h3>New video</h3><p>Lux is the Way</p></div>
-      </div>
-      <div class="video-card reveal">
-        <div class="video-embed" data-yt="P6mXvmTmVlo">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=P6mXvmTmVlo" target="_blank" rel="noopener" aria-label="Play: Gom Jabbar and Human Agency">
-            <img src="https://i.ytimg.com/vi/P6mXvmTmVlo/hqdefault.jpg" alt="Gom Jabbar and Human Agency" loading="lazy" />
-            <span class="play" aria-hidden="true">&#9654;</span>
-          </a>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Physics</span></div>
+          <h3>Digital Time Machines</h3>
         </div>
-        <div class="video-card__body"><h3>Gom Jabbar and Human Agency</h3><p>Companion to the essay</p></div>
-      </div>
-      <div class="video-card reveal">
-        <div class="video-embed" data-yt="u9asOpPSu6s">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=u9asOpPSu6s" target="_blank" rel="noopener" aria-label="Play: Human Consciousness Bubbles">
-            <img src="https://i.ytimg.com/vi/u9asOpPSu6s/hqdefault.jpg" alt="Human Consciousness Bubbles" loading="lazy" />
-            <span class="play" aria-hidden="true">&#9654;</span>
-          </a>
-        </div>
-        <div class="video-card__body"><h3>Human Consciousness Bubbles</h3><p>Companion to the essay</p></div>
       </div>
       <div class="video-card reveal">
         <div class="video-embed" data-yt="nC8XgpNzVLk">
@@ -124,21 +116,179 @@
             <span class="play" aria-hidden="true">&#9654;</span>
           </a>
         </div>
-        <div class="video-card__body"><h3>Fate, Free Will, and Quantum Physics</h3><p>Lux is the Way</p></div>
-      </div>
-      <div class="video-card reveal">
-        <div class="video-embed" data-yt="fve26AsOE8k">
-          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=fve26AsOE8k" target="_blank" rel="noopener" aria-label="Play: The Butlerian Jihad and the AI Revolution">
-            <img src="https://i.ytimg.com/vi/fve26AsOE8k/hqdefault.jpg" alt="The Butlerian Jihad and the AI Revolution" loading="lazy" />
-            <span class="play" aria-hidden="true">&#9654;</span>
-          </a>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Physics</span></div>
+          <h3>Fate, Free Will, and Quantum Physics</h3>
         </div>
-        <div class="video-card__body"><h3>The Butlerian Jihad and the AI Revolution</h3><p>Companion to the essay</p></div>
       </div>
     </div>
   </div>
 </section>
 
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head anchor reveal" id="metaphysics">
+      <p class="eyebrow">Metaphysics</p>
+      <h2>Metaphysics</h2>
+      <p>Films on fact, truth, and the private world of a mind.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="rssHqGMmfag">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=rssHqGMmfag" target="_blank" rel="noopener" aria-label="Play: Fact vs Truth | Science, Philosophy, and Philosophy of Science">
+            <img src="https://i.ytimg.com/vi/rssHqGMmfag/hqdefault.jpg" alt="Fact vs Truth | Science, Philosophy, and Philosophy of Science" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Metaphysics</span></div>
+          <h3>Fact vs Truth | Science, Philosophy, and Philosophy of Science</h3>
+          <a class="video-card__essay" href="fact-vs-truth.html">Read the essay</a>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="u9asOpPSu6s">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=u9asOpPSu6s" target="_blank" rel="noopener" aria-label="Play: Human Consciousness Bubbles">
+            <img src="https://i.ytimg.com/vi/u9asOpPSu6s/hqdefault.jpg" alt="Human Consciousness Bubbles" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Metaphysics</span></div>
+          <h3>Human Consciousness Bubbles</h3>
+          <a class="video-card__essay" href="human-consciousness-bubbles.html">Read the essay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head anchor reveal" id="sci-fi">
+      <p class="eyebrow">Sci-Fi</p>
+      <h2>Sci-Fi</h2>
+      <p>Dune and Red Rising, taken apart for tactics, training, and the ideas those stories make sharp.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="GVdYonYDyjg">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=GVdYonYDyjg" target="_blank" rel="noopener" aria-label="Play: The Howlers | Special Forces of Red Rising">
+            <img src="https://i.ytimg.com/vi/GVdYonYDyjg/hqdefault.jpg" alt="The Howlers | Special Forces of Red Rising" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>November 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>The Howlers | Special Forces of Red Rising</h3>
+          <a class="video-card__essay" href="howler-special-forces.html">Read the essay</a>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="NTE2Qs0SxKQ">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=NTE2Qs0SxKQ" target="_blank" rel="noopener" aria-label="Play: Golden Son Debrief | Red Rising Trilogy Summary and Thoughts">
+            <img src="https://i.ytimg.com/vi/NTE2Qs0SxKQ/hqdefault.jpg" alt="Golden Son Debrief | Red Rising Trilogy Summary and Thoughts" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>August 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>Golden Son Debrief | Red Rising Trilogy Summary and Thoughts</h3>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="-BV7X48p36c">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=-BV7X48p36c" target="_blank" rel="noopener" aria-label="Play: Dune's Wilderness Survival Tactics">
+            <img src="https://i.ytimg.com/vi/-BV7X48p36c/hqdefault.jpg" alt="Dune's Wilderness Survival Tactics" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>Dune's Wilderness Survival Tactics</h3>
+          <a class="video-card__essay" href="dune-wilderness-survival.html">Read the essay</a>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="drvM95i2Rm0">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=drvM95i2Rm0" target="_blank" rel="noopener" aria-label="Play: Miles Teg: Evolution of the Golden Path">
+            <img src="https://i.ytimg.com/vi/drvM95i2Rm0/hqdefault.jpg" alt="Miles Teg: Evolution of the Golden Path" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>Miles Teg: Evolution of the Golden Path</h3>
+          <a class="video-card__essay" href="miles-teg-golden-path.html">Read the essay</a>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="VS6x4daJ5P0">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=VS6x4daJ5P0" target="_blank" rel="noopener" aria-label="Play: Duncan's New Abilities and Mentat Philosophy | Dune Books 5-6">
+            <img src="https://i.ytimg.com/vi/VS6x4daJ5P0/hqdefault.jpg" alt="Duncan's New Abilities and Mentat Philosophy | Dune Books 5-6" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>Duncan's New Abilities and Mentat Philosophy | Dune Books 5-6</h3>
+          <a class="video-card__essay" href="duncan-mentats.html">Read the essay</a>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="r0fDBZS5yHw">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=r0fDBZS5yHw" target="_blank" rel="noopener" aria-label="Play: The Institute of the Golds | Red Rising">
+            <img src="https://i.ytimg.com/vi/r0fDBZS5yHw/hqdefault.jpg" alt="The Institute of the Golds | Red Rising" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>The Institute of the Golds | Red Rising</h3>
+          <a class="video-card__essay" href="the-game-of-the-institute.html">Read the essay</a>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="dT22zCaBO7I">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=dT22zCaBO7I" target="_blank" rel="noopener" aria-label="Play: New to Red Rising Rant | Book Thoughts and Cool Aspects">
+            <img src="https://i.ytimg.com/vi/dT22zCaBO7I/hqdefault.jpg" alt="New to Red Rising Rant | Book Thoughts and Cool Aspects" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>New to Red Rising Rant | Book Thoughts and Cool Aspects</h3>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="P6mXvmTmVlo">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=P6mXvmTmVlo" target="_blank" rel="noopener" aria-label="Play: Gom Jabbar and Human Agency">
+            <img src="https://i.ytimg.com/vi/P6mXvmTmVlo/hqdefault.jpg" alt="Gom Jabbar and Human Agency" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>Gom Jabbar and Human Agency</h3>
+          <a class="video-card__essay" href="gom-jabbar.html">Read the essay</a>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="video-embed" data-yt="fve26AsOE8k">
+          <a class="video-embed__thumb" href="https://www.youtube.com/watch?v=fve26AsOE8k" target="_blank" rel="noopener" aria-label="Play: Butlerian Jihad and the AI Revolution">
+            <img src="https://i.ytimg.com/vi/fve26AsOE8k/hqdefault.jpg" alt="Butlerian Jihad and the AI Revolution" loading="lazy" />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </a>
+        </div>
+        <div class="video-card__body">
+          <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+          <h3>Butlerian Jihad and the AI Revolution</h3>
+          <a class="video-card__essay" href="butlerian-jihad.html">Read the essay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer class="footer">
   <div class="container footer__inner">

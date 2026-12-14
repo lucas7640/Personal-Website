@@ -1,16 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("lux-theme") === "red-rising") {
+      document.documentElement.setAttribute("data-theme", "red-rising");
+    }
+  } catch (e) {}
+})();
+</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Essays - Lux is the Way</title>
-<meta name="description" content="Long-form essays by Lucas on consciousness, Dune, and ethics." />
+<meta name="description" content="Essays by Lucas, grouped into Physics, Metaphysics, and Sci-Fi." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Red Rising">
+  <span class="theme-toggle__sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+  <span class="theme-toggle__star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 2.4l1.6 5h5.3l-4.3 3.2 1.6 5.1L12 12.6 7.8 15.7l1.6-5.1L5.1 7.4h5.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+  <span class="theme-toggle__label"></span>
+</button>
+<script>
+(function () {
+  var b = document.getElementById("themeToggle");
+  if (!b) return;
+  var rising = document.documentElement.getAttribute("data-theme") === "red-rising";
+  b.setAttribute("aria-pressed", rising ? "true" : "false");
+  b.setAttribute("aria-label", rising ? "Switch to Dune" : "Switch to Red Rising");
+})();
+</script>
+
 
 <header class="nav">
   <div class="container nav__inner">
@@ -30,64 +55,156 @@
 
 <section class="page-head">
   <div class="container">
-    <p class="eyebrow eyebrow--center">The Second Wing</p>
+    <p class="eyebrow eyebrow--center">The Writing</p>
     <h1>Essays</h1>
     <p>Thinking out loud about the things worth thinking slowly about.</p>
+    <div class="essay-filter" role="radiogroup" aria-label="Filter essays by subject">
+      <button class="essay-filter__btn" type="button" role="radio" data-filter="all" aria-checked="true" tabindex="0">All</button>
+      <button class="essay-filter__btn" type="button" role="radio" data-filter="physics" aria-checked="false" tabindex="-1">Physics</button>
+      <button class="essay-filter__btn" type="button" role="radio" data-filter="metaphysics" aria-checked="false" tabindex="-1">Metaphysics</button>
+      <button class="essay-filter__btn" type="button" role="radio" data-filter="sci-fi" aria-checked="false" tabindex="-1">Sci-Fi</button>
+    </div>
   </div>
 </section>
 
-<section class="section">
+<!-- Add an essay by copying an .essay-row into the right subject.
+     Point the title and "Read the essay" at the new HTML page.
+     Add a "Watch the video" link only when a public companion video exists. -->
+
+<section class="section" data-subject="physics">
   <div class="container">
-    <div class="essays">
-      <a class="essay-row reveal" href="universe-timeline.html">
-        <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Science</span></div>
-        <h3>Simple and Detailed Science Timeline of the Universe</h3>
-        <p>The scientific timeline of the universe, from Time Zero to life on Earth - with citations for every era.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
-      <a class="essay-row reveal" href="fact-vs-truth.html">
-        <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Philosophy</span></div>
-        <h3>Fact vs Truth: Science, Philosophy, and the Philosophy of Science</h3>
-        <p>Science is not absolute truth but a tool - and why the philosophy of science deserves a seat in every classroom.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
-      <a class="essay-row reveal" href="dune-wilderness-survival.html">
-        <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Dune</span></div>
-        <h3>Dune's Wilderness Survival Tactics</h3>
-        <p>Miles Teg's escape through the forests of Gammu, and what a Cavalry Scout can teach you about evading pursuit.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
-      <a class="essay-row reveal" href="duncan-mentats.html">
-        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Dune</span></div>
-        <h3>Duncan's New Abilities and Dune Mentats</h3>
-        <p>Duncan Idaho awakens as a hidden Mentat, and the way of questions becomes a weapon.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
-      <a class="essay-row reveal" href="the-game-of-the-institute.html">
-        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Red Rising</span></div>
-        <h3>The Game of the Institute</h3>
-        <p>What gets stripped bare in Pierce Brown's crucible, and why love still outranks fear.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
-      <a class="essay-row reveal" href="human-consciousness-bubbles.html">
-        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Consciousness</span></div>
-        <h3>Human Consciousness Bubbles</h3>
-        <p>On the bubbles of reality we each inhabit, and what gets built where they overlap.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
-      <a class="essay-row reveal" href="butlerian-jihad.html">
-        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Dune</span></div>
-        <h3>The Butlerian Jihad</h3>
-        <p>What we surrender when we let the machine do the thinking for us.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
-      <a class="essay-row reveal" href="gom-jabbar.html">
-        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Ethics</span></div>
-        <h3>The Gom Jabbar</h3>
-        <p>A test of what separates the human from the animal - and why it still matters.</p>
-        <span class="essay-row__more">Read the essay</span>
-      </a>
+    <div class="section__head anchor reveal" id="physics">
+      <p class="eyebrow">Physics</p>
+      <h2>Physics</h2>
+      <p>Notes on the physical universe, written out in full.</p>
     </div>
+    <div class="essays">
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Physics</span></div>
+        <h3><a href="universe-timeline.html">Simple and Detailed Science Timeline of the Universe</a></h3>
+        <p>The scientific timeline of the universe, from Time Zero to life on Earth — with citations for every era.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="universe-timeline.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=3oYBHT8WW_U" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+    </div>
+    <p class="essay-empty" hidden>No essays in Physics yet.</p>
+  </div>
+</section>
+
+<section class="section section--alt" data-subject="metaphysics">
+  <div class="container">
+    <div class="section__head anchor reveal" id="metaphysics">
+      <p class="eyebrow">Metaphysics</p>
+      <h2>Metaphysics</h2>
+      <p>Essays on truth, science, and the private world of a mind. Not every one has a film.</p>
+    </div>
+    <div class="essays">
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Metaphysics</span></div>
+        <h3><a href="fact-vs-truth.html">Fact vs Truth | Science, Philosophy, and Philosophy of Science</a></h3>
+        <p>We analyze results from experiments and attribute these to physical laws. But nowadays people treat science as absolute truth.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="fact-vs-truth.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=rssHqGMmfag" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Metaphysics</span></div>
+        <h3><a href="human-consciousness-bubbles.html">Human Consciousness Bubbles</a></h3>
+        <p>On the bubbles of reality we each inhabit, and what gets built where they overlap.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="human-consciousness-bubbles.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=u9asOpPSu6s" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span class="tag">Metaphysics</span></div>
+        <h3><a href="wake-up-dead-man.html">Wake Up Dead Man’s Perfect Reality Depiction</a></h3>
+        <p>Wake Up dead man includes the perspectives of the main two theologies of western society, Christianity and Atheism.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="wake-up-dead-man.html">Read the essay</a>
+        </div>
+      </article>
+    </div>
+    <p class="essay-empty" hidden>No essays in Metaphysics yet.</p>
+  </div>
+</section>
+
+<section class="section" data-subject="sci-fi">
+  <div class="container">
+    <div class="section__head anchor reveal" id="sci-fi">
+      <p class="eyebrow">Sci-Fi</p>
+      <h2>Sci-Fi</h2>
+      <p>Longer writing on Dune and Red Rising. A video beside an essay is a companion, not a requirement.</p>
+    </div>
+    <div class="essays">
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>November 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+        <h3><a href="howler-special-forces.html">Howler Special Forces</a></h3>
+        <p>The howlers of the Red Rising universe are a perfect abstraction of a future sci-fi form of the special forces archetype.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="howler-special-forces.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=GVdYonYDyjg" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+        <h3><a href="miles-teg-golden-path.html">Miles Teg: An Evolution of the Golden Path</a></h3>
+        <p>Have you ever heard of Miles Teg from Dune? He is the result of the Tyrant's golden path.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="miles-teg-golden-path.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=drvM95i2Rm0" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>July 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+        <h3><a href="dune-wilderness-survival.html">Dune's Wilderness Survival Tactics</a></h3>
+        <p>Gammu Forrest Escape. I used to be a Cavalry Scout in the United States Army and I am going to show you Dune’s Wilderness Survival Tactics.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="dune-wilderness-survival.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=-BV7X48p36c" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+        <h3><a href="duncan-mentats.html">Duncan's New Abilities and Dune Philosophy</a></h3>
+        <p>Duncan Idaho Dune’s true main character has had many incarnations as a ghola made from Tleilaxu tanks.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="duncan-mentats.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=VS6x4daJ5P0" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+        <h3><a href="the-game-of-the-institute.html">The Game of the Institute</a></h3>
+        <p>What gets stripped bare in Pierce Brown's crucible, and why love still outranks fear.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="the-game-of-the-institute.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=r0fDBZS5yHw" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+        <h3><a href="gom-jabbar.html">The Gom Jabbar</a></h3>
+        <p>A test of what separates the human from the animal — and why it still matters.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="gom-jabbar.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=P6mXvmTmVlo" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+      <article class="essay-row reveal">
+        <div class="essay-row__meta"><span>June 2026</span><span class="dot"></span><span class="tag">Sci-Fi</span></div>
+        <h3><a href="butlerian-jihad.html">The Butlerian Jihad</a></h3>
+        <p>What we surrender when we let the machine do the thinking for us.</p>
+        <div class="essay-row__actions">
+          <a class="essay-row__more" href="butlerian-jihad.html">Read the essay</a>
+          <a class="essay-row__watch" href="https://www.youtube.com/watch?v=fve26AsOE8k" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </article>
+    </div>
+    <p class="essay-empty" hidden>No essays in Sci-Fi yet.</p>
   </div>
 </section>
 

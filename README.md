@@ -6,15 +6,15 @@ The channel is [Lux is the Way](https://www.youtube.com/@LuxistheWay).
 
 ## Pages
 
-- `index.html` — Home. Three wings (Videos, Essays, Drawings), three subjects (Physics, Metaphysics, Sci-Fi), the latest video, and Welcome to the Channel.
+- `index.html` — Home. Three wings (Videos, Essays, Drawings), three subjects (Physics, Metaphysics, Sci-Fi), the latest video, and two pieces that are not filed under a subject: Welcome to the Channel and Reading army CQ journal.
 - `videos.html` — Channel videos, split into Physics, Metaphysics, and Sci-Fi. Jump links sit under the page title.
 - `scripts.html` — Essay index. The nav label is Essays. Same three subjects, as its own list.
 - Essay pages — one HTML file per essay, flat in the root: `universe-timeline.html`, `fact-vs-truth.html`, `human-consciousness-bubbles.html`, `dune-wilderness-survival.html`, `duncan-mentats.html`, `the-game-of-the-institute.html`, `gom-jabbar.html`, `butlerian-jihad.html`.
 - `art.html` — Drawings.
 - `about.html` — About.
-- `style.css` and `main.js` — shared Arrakeen theme (Cormorant Garamond, Inter, sand and gold) and behavior.
+- `style.css` and `main.js` — shared theme (Cormorant Garamond, Inter) and behavior. The default look is Arrakeen sand and gold. A fixed control in the top-right switches to Red Rising (gold on deep blue-black, with a starfield). The choice is saved in `localStorage` under `lux-theme`.
 
-Welcome to the Channel (`ZS5-t6KDy9c`) is the short intro. It lives on the home page and is not filed under a subject.
+Welcome to the Channel (`ZS5-t6KDy9c`) and Reading army CQ journal (`TEyVzdoxkPY`) live on the home page and are not filed under a subject.
 
 ## Videos and essays are separate
 
@@ -31,8 +31,14 @@ Paired today:
 | The Game of the Institute | The Institute of the Golds |
 | Gom Jabbar | Gom Jabbar and Human Agency |
 | Butlerian Jihad | Butlerian Jihad and the AI Revolution |
+| Human Consciousness Bubbles | Human Consciousness Bubbles |
+| Howler Special Forces | The Howlers |
+| Miles Teg: An Evolution of the Golden Path | Miles Teg: Evolution of the Golden Path |
+| Duncan's New Abilities and Dune Philosophy | Duncan's New Abilities and Mentat Philosophy |
+| Dune's Wilderness Survival Tactics (Gammu Forrest Escape) | Dune's Wilderness Survival Tactics |
+| Fact vs Truth (Science and Philosophy) | Fact vs Truth |
 
-Human Consciousness Bubbles is an essay with no public video. Digital Time Machines, Fate Free Will and Quantum Physics, The Howlers, Golden Son Debrief, Miles Teg, and New to Red Rising are videos with no essay.
+Wake Up Dead Man’s Perfect Reality Depiction has no video. Digital Time Machines, Fate Free Will and Quantum Physics, Golden Son Debrief, New to Red Rising, and Reading army CQ journal have no essay. The essays page can be filtered with All, Physics, Metaphysics, and Sci-Fi. A subject with no essays shows an empty line. Paired essay pages embed the video at the bottom.
 
 ## Add a video
 

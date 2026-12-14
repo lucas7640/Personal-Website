@@ -226,6 +226,81 @@
     if (location.hash) setCurrent(location.hash.slice(1));
   }
 
+  /* ================= Theme toggle ================= */
+  var themeBtn = document.getElementById('themeToggle');
+  function syncThemeButton() {
+    if (!themeBtn) return;
+    var rising = document.documentElement.getAttribute('data-theme') === 'red-rising';
+    themeBtn.setAttribute('aria-pressed', rising ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', rising ? 'Switch to Dune' : 'Switch to Red Rising');
+  }
+  if (themeBtn) {
+    syncThemeButton();
+    themeBtn.addEventListener('click', function () {
+      var rising = document.documentElement.getAttribute('data-theme') === 'red-rising';
+      try {
+        if (rising) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('lux-theme', 'dune');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'red-rising');
+          localStorage.setItem('lux-theme', 'red-rising');
+        }
+      } catch (err) {
+        if (rising) document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', 'red-rising');
+      }
+      syncThemeButton();
+    });
+  }
+
+  /* ================= Essay subject filter ================= */
+  var filterBar = document.querySelector('.essay-filter');
+  if (filterBar) {
+    var filterBtns = Array.prototype.slice.call(filterBar.querySelectorAll('[data-filter]'));
+    var subjectSections = Array.prototype.slice.call(document.querySelectorAll('[data-subject]'));
+    function applyEssayFilter(name) {
+      filterBtns.forEach(function (btn, i) {
+        var on = btn.getAttribute('data-filter') === name;
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        btn.tabIndex = on ? 0 : -1;
+      });
+      subjectSections.forEach(function (sec) {
+        var show = name === 'all' || sec.getAttribute('data-subject') === name;
+        sec.hidden = !show;
+        var empty = sec.querySelector('.essay-empty');
+        var rows = sec.querySelectorAll('.essay-row');
+        if (empty) empty.hidden = !(show && rows.length === 0);
+      });
+    }
+    filterBar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      var name = btn.getAttribute('data-filter');
+      applyEssayFilter(name);
+      if (name === 'all') history.replaceState(null, '', location.pathname + location.search);
+      else history.replaceState(null, '', '#' + name);
+    });
+    filterBar.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+      var i = filterBtns.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      var next = i;
+      if (e.key === 'ArrowRight') next = (i + 1) % filterBtns.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + filterBtns.length) % filterBtns.length;
+      else if (e.key === 'Home') next = 0;
+      else next = filterBtns.length - 1;
+      filterBtns[next].focus();
+      filterBtns[next].click();
+    });
+    var startFilter = 'all';
+    if (location.hash === '#physics' || location.hash === '#metaphysics' || location.hash === '#sci-fi') {
+      startFilter = location.hash.slice(1);
+    }
+    applyEssayFilter(startFilter);
+  }
+
   /* ================= Video facades: click to play ================= */
   document.addEventListener('click', function (e) {
     var embed = e.target.closest('.video-embed[data-yt]');

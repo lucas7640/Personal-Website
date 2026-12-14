@@ -627,19 +627,42 @@ h1, h2, h3, h4 {
 [data-theme="red-rising"] .theme-toggle__label::before { content: "Dune"; }
 
 /* ---------- Essay subject filter ---------- */
-.essay-filter { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.page-head:has(.essay-filter) {
+  padding-bottom: 0;
+  overflow: visible;
+  border-bottom: none;
+}
+.page-head:has(.essay-filter) ~ .section { padding-top: 40px; }
+.essay-filter {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  width: fit-content; max-width: 100%;
+  margin: 34px auto 0;
+  border-bottom: 1px solid var(--stone-600);
+}
 .essay-filter__btn {
-  font-family: var(--sans); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--sand-200); background: transparent; cursor: pointer;
-  border: 1px solid var(--stone-600); padding: 10px 18px;
+  font-family: var(--sans); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); background: rgba(20, 17, 13, 0.35); cursor: pointer;
+  border: 1px solid var(--stone-600); border-bottom: none;
+  padding: 14px 22px 12px; margin: 0 0 -1px;
+  position: relative;
   transition: 0.35s var(--ease);
 }
-.essay-filter__btn:hover,
-.essay-filter__btn:focus-visible,
+.essay-filter__btn + .essay-filter__btn { margin-left: -1px; }
+.essay-filter__btn:hover { color: var(--sand-100); }
+.essay-filter__btn:focus-visible { outline: 2px solid var(--gold-glow); outline-offset: 3px; z-index: 2; }
 .essay-filter__btn[aria-checked="true"] {
-  color: var(--stone-900); background: var(--gold); border-color: var(--gold);
+  color: var(--stone-900); background: var(--gold); border-color: var(--gold); z-index: 1;
 }
-.essay-filter__btn:focus-visible { outline: 2px solid var(--gold-glow); outline-offset: 3px; }
+[data-theme="red-rising"] .essay-filter { border-bottom-color: rgba(212, 175, 55, 0.4); }
+[data-theme="red-rising"] .essay-filter__btn {
+  background: rgba(8, 14, 28, 0.72);
+  border-color: rgba(212, 175, 55, 0.35);
+  color: #c5d0e4;
+}
+[data-theme="red-rising"] .essay-filter__btn:hover { color: #f6e2a4; }
+[data-theme="red-rising"] .essay-filter__btn[aria-checked="true"] {
+  background: var(--gold); color: #1a1408; border-color: var(--gold);
+}
 .essay-empty {
   color: var(--muted); font-family: var(--serif); font-size: 22px;
   margin-top: 8px;

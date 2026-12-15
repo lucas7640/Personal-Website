@@ -65,36 +65,40 @@
     <div class="article__meta"><span>July 2026</span><span>·</span><span>Physics</span></div>
 
     <div class="reader" id="reader">
-      <div class="reader__set">
-        <span class="reader__name" id="readerFontLabel">Font</span>
-        <div class="reader__options" role="radiogroup" aria-labelledby="readerFontLabel">
-          <button class="reader__btn" type="button" role="radio" data-read-font="cormorant" aria-checked="true">Cormorant</button>
-          <button class="reader__btn" type="button" role="radio" data-read-font="eb" aria-checked="false">EB Garamond</button>
-          <button class="reader__btn" type="button" role="radio" data-read-font="spectral" aria-checked="false">Spectral</button>
-        </div>
-      </div>
-      <div class="reader__set">
-        <span class="reader__name" id="readerLightLabel">Light</span>
-        <div class="reader__options" role="radiogroup" aria-labelledby="readerLightLabel">
-          <button class="reader__btn" type="button" role="radio" data-read-bright="1" aria-checked="false">Soft</button>
-          <button class="reader__btn" type="button" role="radio" data-read-bright="2" aria-checked="true">Clear</button>
-          <button class="reader__btn" type="button" role="radio" data-read-bright="3" aria-checked="false">Bright</button>
-        </div>
-      </div>
+      <button class="reader__btn" id="readerFont" type="button" aria-label="Font, Cormorant Garamond" title="Font, Cormorant Garamond">
+        <span class="reader__word">Font</span>
+        <svg class="reader__dot" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      </button>
+      <button class="reader__btn reader__btn--light" id="readerLight" type="button" aria-label="Light, Clear" title="Light, Clear">
+        <span class="reader__word">Light</span>
+        <svg class="reader__sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <circle class="reader__glow" cx="12" cy="12" r="8" fill="currentColor"/>
+          <g class="reader__rays reader__rays--short" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 6.5L12 4.3M15.9 8.1L17.4 6.6M17.5 12L19.7 12M15.9 15.9L17.4 17.4M12 17.5L12 19.7M8.1 15.9L6.6 17.4M6.5 12L4.3 12M8.1 8.1L6.6 6.6"/></g>
+          <g class="reader__rays reader__rays--long" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 6.4L12 2M16 8L19.1 4.9M17.6 12L22 12M16 16L19.1 19.1M12 17.6L12 22M8 16L4.9 19.1M6.4 12L2 12M8 8L4.9 4.9"/></g>
+          <circle class="reader__core" cx="12" cy="12" r="2.6" fill="currentColor"/>
+        </svg>
+      </button>
     </div>
     <script>
     (function () {
+      var names = { cormorant: "Cormorant Garamond", eb: "EB Garamond", spectral: "Spectral" };
+      var lights = { "1": "Soft", "2": "Clear", "3": "Bright" };
       var root = document.documentElement;
       var font = root.getAttribute("data-read-font") || "cormorant";
       var bright = root.getAttribute("data-read-bright") || "2";
-      var box = document.getElementById("reader");
-      if (!box) return;
-      var nodes = box.querySelectorAll("[data-read-font], [data-read-bright]");
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        var chosen = n.getAttribute("data-read-font");
-        var on = chosen ? chosen === font : n.getAttribute("data-read-bright") === bright;
-        n.setAttribute("aria-checked", on ? "true" : "false");
+      if (!names[font]) font = "cormorant";
+      if (!lights[bright]) bright = "2";
+      var fontBtn = document.getElementById("readerFont");
+      var lightBtn = document.getElementById("readerLight");
+      if (fontBtn) {
+        var fontLabel = "Font, " + names[font];
+        fontBtn.setAttribute("aria-label", fontLabel);
+        fontBtn.setAttribute("title", fontLabel);
+      }
+      if (lightBtn) {
+        var lightLabel = "Light, " + lights[bright];
+        lightBtn.setAttribute("aria-label", lightLabel);
+        lightBtn.setAttribute("title", lightLabel);
       }
     })();
     </script>

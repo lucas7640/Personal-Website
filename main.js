@@ -256,35 +256,48 @@
 
   /* ================= Essay reader (font + brightness) ================= */
   var reader = document.getElementById('reader');
+  var readFonts = ['cormorant', 'eb', 'spectral'];
+  var readFontNames = { cormorant: 'Cormorant Garamond', eb: 'EB Garamond', spectral: 'Spectral' };
+  var readBrights = ['1', '2', '3'];
+  var readBrightNames = { '1': 'Soft', '2': 'Clear', '3': 'Bright' };
   function syncReader() {
     if (!reader) return;
     var font = document.documentElement.getAttribute('data-read-font') || 'cormorant';
     var bright = document.documentElement.getAttribute('data-read-bright') || '2';
-    var nodes = reader.querySelectorAll('[data-read-font], [data-read-bright]');
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      var chosen = n.getAttribute('data-read-font');
-      var on = chosen ? chosen === font : n.getAttribute('data-read-bright') === bright;
-      n.setAttribute('aria-checked', on ? 'true' : 'false');
+    if (!readFontNames[font]) font = 'cormorant';
+    if (!readBrightNames[bright]) bright = '2';
+    var fontBtn = document.getElementById('readerFont');
+    var lightBtn = document.getElementById('readerLight');
+    if (fontBtn) {
+      var fontLabel = 'Font, ' + readFontNames[font];
+      fontBtn.setAttribute('aria-label', fontLabel);
+      fontBtn.setAttribute('title', fontLabel);
+    }
+    if (lightBtn) {
+      var lightLabel = 'Light, ' + readBrightNames[bright];
+      lightBtn.setAttribute('aria-label', lightLabel);
+      lightBtn.setAttribute('title', lightLabel);
     }
   }
   if (reader) {
     syncReader();
     reader.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-read-font], [data-read-bright]');
-      if (!btn) return;
-      var font = btn.getAttribute('data-read-font');
-      var bright = btn.getAttribute('data-read-bright');
-      if (font === 'cormorant' || font === 'eb' || font === 'spectral') {
-        document.documentElement.setAttribute('data-read-font', font);
+      var btn = e.target.closest('button');
+      if (!btn || !reader.contains(btn)) return;
+      if (btn.id === 'readerFont') {
+        var font = document.documentElement.getAttribute('data-read-font') || 'cormorant';
+        var i = readFonts.indexOf(font);
+        var nextFont = readFonts[(i + 1) % readFonts.length];
+        document.documentElement.setAttribute('data-read-font', nextFont);
+        try { localStorage.setItem('lux-read-font', nextFont); } catch (err) {}
       }
-      if (bright === '1' || bright === '2' || bright === '3') {
-        document.documentElement.setAttribute('data-read-bright', bright);
+      if (btn.id === 'readerLight') {
+        var bright = document.documentElement.getAttribute('data-read-bright') || '2';
+        var j = readBrights.indexOf(bright);
+        var nextBright = readBrights[(j + 1) % readBrights.length];
+        document.documentElement.setAttribute('data-read-bright', nextBright);
+        try { localStorage.setItem('lux-read-bright', nextBright); } catch (err) {}
       }
-      try {
-        if (font === 'cormorant' || font === 'eb' || font === 'spectral') localStorage.setItem('lux-read-font', font);
-        if (bright === '1' || bright === '2' || bright === '3') localStorage.setItem('lux-read-bright', bright);
-      } catch (err) {}
       syncReader();
     });
   }

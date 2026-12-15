@@ -7,6 +7,12 @@
     if (localStorage.getItem("lux-theme") === "red-rising") {
       document.documentElement.setAttribute("data-theme", "red-rising");
     }
+    var readFont = localStorage.getItem("lux-read-font");
+    var readBright = localStorage.getItem("lux-read-bright");
+    if (readFont !== "cormorant" && readFont !== "eb" && readFont !== "spectral") readFont = "cormorant";
+    if (readBright !== "1" && readBright !== "2" && readBright !== "3") readBright = "2";
+    document.documentElement.setAttribute("data-read-font", readFont);
+    document.documentElement.setAttribute("data-read-bright", readBright);
   } catch (e) {}
 })();
 </script>
@@ -17,11 +23,11 @@
 <meta name="description" content="Miles Teg, the Golden Path, and a prescience that does not depend on spice." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Red Rising">
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Desert">
   <span class="theme-toggle__sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
   <span class="theme-toggle__star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 2.4l1.6 5h5.3l-4.3 3.2 1.6 5.1L12 12.6 7.8 15.7l1.6-5.1L5.1 7.4h5.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
   <span class="theme-toggle__label"></span>
@@ -32,7 +38,7 @@
   if (!b) return;
   var rising = document.documentElement.getAttribute("data-theme") === "red-rising";
   b.setAttribute("aria-pressed", rising ? "true" : "false");
-  b.setAttribute("aria-label", rising ? "Switch to Dune" : "Switch to Red Rising");
+  b.setAttribute("aria-label", rising ? "Space" : "Desert");
 })();
 </script>
 
@@ -57,6 +63,45 @@
   <div class="container">
     <a class="back-link" href="scripts.html#sci-fi">All essays</a>
     <div class="article__meta"><span>July 2026</span><span>·</span><span>Sci-Fi</span></div>
+
+    <div class="reader" id="reader">
+      <button class="reader__btn" id="readerFont" type="button" aria-label="Font, Cormorant Garamond" title="Font, Cormorant Garamond">
+        <span class="reader__word">Font</span>
+        <svg class="reader__dot" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      </button>
+      <button class="reader__btn reader__btn--light" id="readerLight" type="button" aria-label="Light, Clear" title="Light, Clear">
+        <span class="reader__word">Light</span>
+        <svg class="reader__sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <circle class="reader__glow" cx="12" cy="12" r="8" fill="currentColor"/>
+          <g class="reader__rays reader__rays--short" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 6.5L12 4.3M15.9 8.1L17.4 6.6M17.5 12L19.7 12M15.9 15.9L17.4 17.4M12 17.5L12 19.7M8.1 15.9L6.6 17.4M6.5 12L4.3 12M8.1 8.1L6.6 6.6"/></g>
+          <g class="reader__rays reader__rays--long" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 6.4L12 2M16 8L19.1 4.9M17.6 12L22 12M16 16L19.1 19.1M12 17.6L12 22M8 16L4.9 19.1M6.4 12L2 12M8 8L4.9 4.9"/></g>
+          <circle class="reader__core" cx="12" cy="12" r="2.6" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+    <script>
+    (function () {
+      var names = { cormorant: "Cormorant Garamond", eb: "EB Garamond", spectral: "Spectral" };
+      var lights = { "1": "Soft", "2": "Clear", "3": "Bright" };
+      var root = document.documentElement;
+      var font = root.getAttribute("data-read-font") || "cormorant";
+      var bright = root.getAttribute("data-read-bright") || "2";
+      if (!names[font]) font = "cormorant";
+      if (!lights[bright]) bright = "2";
+      var fontBtn = document.getElementById("readerFont");
+      var lightBtn = document.getElementById("readerLight");
+      if (fontBtn) {
+        var fontLabel = "Font, " + names[font];
+        fontBtn.setAttribute("aria-label", fontLabel);
+        fontBtn.setAttribute("title", fontLabel);
+      }
+      if (lightBtn) {
+        var lightLabel = "Light, " + lights[bright];
+        lightBtn.setAttribute("aria-label", lightLabel);
+        lightBtn.setAttribute("title", lightLabel);
+      }
+    })();
+    </script>
     <h1>Miles Teg: An Evolution of the Golden Path</h1>
     <div class="article__body">
       <p>Have you ever heard of Miles Teg from Dune? He is the result of the Tyrant&#x27;s golden path. He was a commander for the Bene Gesserit army. He trained in the ways of the mentat and the Bene Gesserit. He commanded many to battle yet was so skilled as the Supreme Bashar that most of his battles would end before they could start. He is respected among the scattered universe by allies and enemies. And most importantly he awakened a new ability to humanity that no one has ever seen before.</p>
@@ -121,7 +166,7 @@
 
 <footer class="footer">
   <div class="container footer__inner">
-    <div><div class="footer__brand">Lux is the Way</div><p class="footer__motto">Stone by stone.</p></div>
+    <div><div class="footer__brand">Lux is the Way</div><p class="footer__motto">Seek what is true.</p></div>
     <ul class="footer__links">
       <li><a href="videos.html">Videos</a></li><li><a href="scripts.html">Essays</a></li>
       <li><a href="art.html">Drawings</a></li><li><a href="about.html">About</a></li>

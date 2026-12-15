@@ -232,7 +232,7 @@
     if (!themeBtn) return;
     var rising = document.documentElement.getAttribute('data-theme') === 'red-rising';
     themeBtn.setAttribute('aria-pressed', rising ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', rising ? 'Switch to Dune' : 'Switch to Red Rising');
+    themeBtn.setAttribute('aria-label', rising ? 'Space' : 'Desert');
   }
   if (themeBtn) {
     syncThemeButton();
@@ -251,6 +251,54 @@
         else document.documentElement.setAttribute('data-theme', 'red-rising');
       }
       syncThemeButton();
+    });
+  }
+
+  /* ================= Essay reader (font + brightness) ================= */
+  var reader = document.getElementById('reader');
+  var readFonts = ['cormorant', 'eb', 'spectral'];
+  var readFontNames = { cormorant: 'Cormorant Garamond', eb: 'EB Garamond', spectral: 'Spectral' };
+  var readBrights = ['1', '2', '3'];
+  var readBrightNames = { '1': 'Soft', '2': 'Clear', '3': 'Bright' };
+  function syncReader() {
+    if (!reader) return;
+    var font = document.documentElement.getAttribute('data-read-font') || 'cormorant';
+    var bright = document.documentElement.getAttribute('data-read-bright') || '2';
+    if (!readFontNames[font]) font = 'cormorant';
+    if (!readBrightNames[bright]) bright = '2';
+    var fontBtn = document.getElementById('readerFont');
+    var lightBtn = document.getElementById('readerLight');
+    if (fontBtn) {
+      var fontLabel = 'Font, ' + readFontNames[font];
+      fontBtn.setAttribute('aria-label', fontLabel);
+      fontBtn.setAttribute('title', fontLabel);
+    }
+    if (lightBtn) {
+      var lightLabel = 'Light, ' + readBrightNames[bright];
+      lightBtn.setAttribute('aria-label', lightLabel);
+      lightBtn.setAttribute('title', lightLabel);
+    }
+  }
+  if (reader) {
+    syncReader();
+    reader.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn || !reader.contains(btn)) return;
+      if (btn.id === 'readerFont') {
+        var font = document.documentElement.getAttribute('data-read-font') || 'cormorant';
+        var i = readFonts.indexOf(font);
+        var nextFont = readFonts[(i + 1) % readFonts.length];
+        document.documentElement.setAttribute('data-read-font', nextFont);
+        try { localStorage.setItem('lux-read-font', nextFont); } catch (err) {}
+      }
+      if (btn.id === 'readerLight') {
+        var bright = document.documentElement.getAttribute('data-read-bright') || '2';
+        var j = readBrights.indexOf(bright);
+        var nextBright = readBrights[(j + 1) % readBrights.length];
+        document.documentElement.setAttribute('data-read-bright', nextBright);
+        try { localStorage.setItem('lux-read-bright', nextBright); } catch (err) {}
+      }
+      syncReader();
     });
   }
 

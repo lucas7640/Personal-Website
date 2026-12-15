@@ -408,7 +408,7 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
 .essay-row h3 a { color: inherit; }
 .essay-row:hover h3 { color: var(--gold-glow); }
 .essay-row p { color: var(--muted); margin-top: 10px; font-size: 16px; }
-.essay-row__actions { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; margin-top: 18px; }
+.essay-row__actions { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; margin-top: 14px; }
 .essay-row__actions .essay-row__more { margin-top: 0; }
 .essay-row__watch {
   font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);

@@ -308,6 +308,7 @@
     var filterBtns = Array.prototype.slice.call(filterBar.querySelectorAll('[data-filter]'));
     var subjectSections = Array.prototype.slice.call(document.querySelectorAll('[data-subject]'));
     function applyEssayFilter(name) {
+      document.documentElement.setAttribute('data-subject-filter', name);
       filterBtns.forEach(function (btn, i) {
         var on = btn.getAttribute('data-filter') === name;
         btn.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -317,7 +318,8 @@
         var show = name === 'all' || sec.getAttribute('data-subject') === name;
         sec.hidden = !show;
         var empty = sec.querySelector('.essay-empty');
-        var rows = sec.querySelectorAll('.essay-row');
+        /* Essays count .essay-row. Images count [data-kind] (drawing or photo). */
+        var rows = sec.querySelectorAll('.essay-row, [data-kind]');
         if (empty) empty.hidden = !(show && rows.length === 0);
       });
     }
@@ -343,9 +345,11 @@
       filterBtns[next].click();
     });
     var startFilter = 'all';
-    if (location.hash === '#physics' || location.hash === '#metaphysics' || location.hash === '#sci-fi') {
-      startFilter = location.hash.slice(1);
-    }
+    var hashName = location.hash.slice(1);
+    var hashMatches = filterBtns.some(function (btn) {
+      return btn.getAttribute('data-filter') === hashName;
+    });
+    if (hashMatches && hashName !== 'all') startFilter = hashName;
     applyEssayFilter(startFilter);
   }
 

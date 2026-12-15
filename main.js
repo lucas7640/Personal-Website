@@ -228,28 +228,29 @@
 
   /* ================= Theme toggle ================= */
   var themeBtn = document.getElementById('themeToggle');
+  var themeOrder = ['dune', 'red-rising', 'forest'];
+  var themeNames = { dune: 'Desert', 'red-rising': 'Space', forest: 'Forest' };
+  function currentThemeId() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return (t === 'red-rising' || t === 'forest') ? t : 'dune';
+  }
+  function applyTheme(id) {
+    if (id === 'dune') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', id);
+    try { localStorage.setItem('lux-theme', id); } catch (err) {}
+  }
   function syncThemeButton() {
     if (!themeBtn) return;
-    var rising = document.documentElement.getAttribute('data-theme') === 'red-rising';
-    themeBtn.setAttribute('aria-pressed', rising ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', rising ? 'Space' : 'Desert');
+    var id = currentThemeId();
+    themeBtn.setAttribute('aria-pressed', id === 'dune' ? 'false' : 'true');
+    themeBtn.setAttribute('aria-label', themeNames[id]);
   }
   if (themeBtn) {
     syncThemeButton();
     themeBtn.addEventListener('click', function () {
-      var rising = document.documentElement.getAttribute('data-theme') === 'red-rising';
-      try {
-        if (rising) {
-          document.documentElement.removeAttribute('data-theme');
-          localStorage.setItem('lux-theme', 'dune');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'red-rising');
-          localStorage.setItem('lux-theme', 'red-rising');
-        }
-      } catch (err) {
-        if (rising) document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', 'red-rising');
-      }
+      var id = currentThemeId();
+      var next = themeOrder[(themeOrder.indexOf(id) + 1) % themeOrder.length];
+      applyTheme(next);
       syncThemeButton();
     });
   }
@@ -305,7 +306,14 @@
   /* ================= Essay subject filter ================= */
   var filterBar = document.querySelector('.essay-filter');
   if (filterBar) {
-    var filterBtns = Array.prototype.slice.call(filterBar.querySelectorAll('[data-filter]'));
+    /* Empty Photos grid: hide the section and its tab until a figure is added. */
+    var photosGrid = document.getElementById('gallery-photos');
+    var photosHaveItems = !!(photosGrid && photosGrid.querySelector('.gallery__item'));
+    if (photosGrid && !photosHaveItems) {
+      var photosTab = filterBar.querySelector('[data-filter="photos"]');
+      if (photosTab) photosTab.hidden = true;
+    }
+    var filterBtns = Array.prototype.slice.call(filterBar.querySelectorAll('[data-filter]:not([hidden])'));
     var subjectSections = Array.prototype.slice.call(document.querySelectorAll('[data-subject]'));
     function applyEssayFilter(name) {
       document.documentElement.setAttribute('data-subject-filter', name);
@@ -316,6 +324,7 @@
       });
       subjectSections.forEach(function (sec) {
         var show = name === 'all' || sec.getAttribute('data-subject') === name;
+        if (sec.getAttribute('data-subject') === 'photos' && !photosHaveItems) show = false;
         sec.hidden = !show;
         var empty = sec.querySelector('.essay-empty');
         /* Essays count .essay-row. Images count [data-kind] (drawing or photo). */

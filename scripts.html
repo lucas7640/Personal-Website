@@ -4,8 +4,9 @@
 <script>
 (function () {
   try {
-    if (localStorage.getItem("lux-theme") === "red-rising") {
-      document.documentElement.setAttribute("data-theme", "red-rising");
+    var theme = localStorage.getItem("lux-theme");
+    if (theme === "red-rising" || theme === "forest") {
+      document.documentElement.setAttribute("data-theme", theme);
     }
   } catch (e) {}
 })();
@@ -24,15 +25,17 @@
 <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Desert">
   <span class="theme-toggle__sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
   <span class="theme-toggle__star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 2.4l1.6 5h5.3l-4.3 3.2 1.6 5.1L12 12.6 7.8 15.7l1.6-5.1L5.1 7.4h5.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+  <span class="theme-toggle__tree" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 3.2 16.4 9.2h-2.1l3.1 4.4h-2.3L18 18.2H6l2.9-4.6H6.6l3.1-4.4H7.6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 18.2v2.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
   <span class="theme-toggle__label"></span>
 </button>
 <script>
 (function () {
   var b = document.getElementById("themeToggle");
   if (!b) return;
-  var rising = document.documentElement.getAttribute("data-theme") === "red-rising";
-  b.setAttribute("aria-pressed", rising ? "true" : "false");
-  b.setAttribute("aria-label", rising ? "Space" : "Desert");
+  var theme = document.documentElement.getAttribute("data-theme");
+  var name = theme === "red-rising" ? "Space" : theme === "forest" ? "Forest" : "Desert";
+  b.setAttribute("aria-pressed", (theme === "red-rising" || theme === "forest") ? "true" : "false");
+  b.setAttribute("aria-label", name);
 })();
 </script>
 
@@ -55,9 +58,7 @@
 
 <section class="page-head">
   <div class="container">
-    <p class="eyebrow eyebrow--center">The Writing</p>
     <h1>Essays</h1>
-    <p>Thinking out loud about the things worth thinking slowly about.</p>
     <div class="essay-filter" role="radiogroup" aria-label="Filter essays by subject">
       <button class="essay-filter__btn" type="button" role="radio" data-filter="all" aria-checked="true" tabindex="0">All</button>
       <button class="essay-filter__btn" type="button" role="radio" data-filter="physics" aria-checked="false" tabindex="-1">Physics</button>
@@ -75,7 +76,6 @@
   <div class="container">
     <div class="section__head anchor reveal" id="physics">
       <h2>Physics</h2>
-      <p>Notes on the physical universe, written out in full.</p>
     </div>
     <div class="essays">
       <article class="essay-row reveal">
@@ -133,7 +133,6 @@
   <div class="container">
     <div class="section__head anchor reveal" id="sci-fi">
       <h2>Sci-Fi</h2>
-      <p>Longer writing on Dune and Red Rising. A video beside an essay is a companion, not a requirement.</p>
     </div>
     <div class="essays">
       <article class="essay-row reveal">

@@ -232,7 +232,7 @@
     if (!themeBtn) return;
     var rising = document.documentElement.getAttribute('data-theme') === 'red-rising';
     themeBtn.setAttribute('aria-pressed', rising ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', rising ? 'Switch to Dune' : 'Switch to Red Rising');
+    themeBtn.setAttribute('aria-label', rising ? 'Space' : 'Desert');
   }
   if (themeBtn) {
     syncThemeButton();
@@ -251,6 +251,41 @@
         else document.documentElement.setAttribute('data-theme', 'red-rising');
       }
       syncThemeButton();
+    });
+  }
+
+  /* ================= Essay reader (font + brightness) ================= */
+  var reader = document.getElementById('reader');
+  function syncReader() {
+    if (!reader) return;
+    var font = document.documentElement.getAttribute('data-read-font') || 'cormorant';
+    var bright = document.documentElement.getAttribute('data-read-bright') || '2';
+    var nodes = reader.querySelectorAll('[data-read-font], [data-read-bright]');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var chosen = n.getAttribute('data-read-font');
+      var on = chosen ? chosen === font : n.getAttribute('data-read-bright') === bright;
+      n.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  if (reader) {
+    syncReader();
+    reader.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-read-font], [data-read-bright]');
+      if (!btn) return;
+      var font = btn.getAttribute('data-read-font');
+      var bright = btn.getAttribute('data-read-bright');
+      if (font === 'cormorant' || font === 'eb' || font === 'spectral') {
+        document.documentElement.setAttribute('data-read-font', font);
+      }
+      if (bright === '1' || bright === '2' || bright === '3') {
+        document.documentElement.setAttribute('data-read-bright', bright);
+      }
+      try {
+        if (font === 'cormorant' || font === 'eb' || font === 'spectral') localStorage.setItem('lux-read-font', font);
+        if (bright === '1' || bright === '2' || bright === '3') localStorage.setItem('lux-read-bright', bright);
+      } catch (err) {}
+      syncReader();
     });
   }
 

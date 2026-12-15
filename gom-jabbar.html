@@ -7,6 +7,12 @@
     if (localStorage.getItem("lux-theme") === "red-rising") {
       document.documentElement.setAttribute("data-theme", "red-rising");
     }
+    var readFont = localStorage.getItem("lux-read-font");
+    var readBright = localStorage.getItem("lux-read-bright");
+    if (readFont !== "cormorant" && readFont !== "eb" && readFont !== "spectral") readFont = "cormorant";
+    if (readBright !== "1" && readBright !== "2" && readBright !== "3") readBright = "2";
+    document.documentElement.setAttribute("data-read-font", readFont);
+    document.documentElement.setAttribute("data-read-bright", readBright);
   } catch (e) {}
 })();
 </script>
@@ -17,11 +23,11 @@
 <meta name="description" content="An essay by Lucas Edward on Dune's Gom Jabbar test and what it teaches about human agency.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Red Rising">
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Desert">
   <span class="theme-toggle__sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
   <span class="theme-toggle__star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 2.4l1.6 5h5.3l-4.3 3.2 1.6 5.1L12 12.6 7.8 15.7l1.6-5.1L5.1 7.4h5.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
   <span class="theme-toggle__label"></span>
@@ -32,7 +38,7 @@
   if (!b) return;
   var rising = document.documentElement.getAttribute("data-theme") === "red-rising";
   b.setAttribute("aria-pressed", rising ? "true" : "false");
-  b.setAttribute("aria-label", rising ? "Switch to Dune" : "Switch to Red Rising");
+  b.setAttribute("aria-label", rising ? "Space" : "Desert");
 })();
 </script>
 
@@ -57,6 +63,41 @@
   <div class="container">
     <a class="back-link" href="scripts.html#sci-fi">All essays</a>
     <div class="article__meta"><span>June 2026</span><span>·</span><span>Sci-Fi</span></div>
+
+    <div class="reader" id="reader">
+      <div class="reader__set">
+        <span class="reader__name" id="readerFontLabel">Font</span>
+        <div class="reader__options" role="radiogroup" aria-labelledby="readerFontLabel">
+          <button class="reader__btn" type="button" role="radio" data-read-font="cormorant" aria-checked="true">Cormorant</button>
+          <button class="reader__btn" type="button" role="radio" data-read-font="eb" aria-checked="false">EB Garamond</button>
+          <button class="reader__btn" type="button" role="radio" data-read-font="spectral" aria-checked="false">Spectral</button>
+        </div>
+      </div>
+      <div class="reader__set">
+        <span class="reader__name" id="readerLightLabel">Light</span>
+        <div class="reader__options" role="radiogroup" aria-labelledby="readerLightLabel">
+          <button class="reader__btn" type="button" role="radio" data-read-bright="1" aria-checked="false">Soft</button>
+          <button class="reader__btn" type="button" role="radio" data-read-bright="2" aria-checked="true">Clear</button>
+          <button class="reader__btn" type="button" role="radio" data-read-bright="3" aria-checked="false">Bright</button>
+        </div>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var root = document.documentElement;
+      var font = root.getAttribute("data-read-font") || "cormorant";
+      var bright = root.getAttribute("data-read-bright") || "2";
+      var box = document.getElementById("reader");
+      if (!box) return;
+      var nodes = box.querySelectorAll("[data-read-font], [data-read-bright]");
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var chosen = n.getAttribute("data-read-font");
+        var on = chosen ? chosen === font : n.getAttribute("data-read-bright") === bright;
+        n.setAttribute("aria-checked", on ? "true" : "false");
+      }
+    })();
+    </script>
     <h1>Script on Gom Jabbar and Human Agency</h1>
     <div class="article__body">
       <p>The Bene Gesserit of Dune tests all their students with an extremely dangerous test before they are initiated into their order. The test is called the “Gom Jabbar”.</p>
@@ -94,7 +135,7 @@
 
 <footer class="footer">
   <div class="container footer__inner">
-    <div><div class="footer__brand">Lux is the Way</div><p class="footer__motto">Stone by stone.</p></div>
+    <div><div class="footer__brand">Lux is the Way</div><p class="footer__motto">Seek what is true.</p></div>
     <ul class="footer__links">
       <li><a href="videos.html">Videos</a></li><li><a href="scripts.html">Essays</a></li>
       <li><a href="art.html">Drawings</a></li><li><a href="about.html">About</a></li>

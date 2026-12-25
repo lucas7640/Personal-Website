@@ -155,7 +155,7 @@ h1, h2, h3, h4 {
 }
 .nav__brand svg { width: 26px; height: 26px; transition: filter 0.4s var(--ease); }
 .nav__brand:hover svg { filter: drop-shadow(0 0 8px rgba(199,154,75,0.7)); }
-.nav__links { display: flex; gap: 34px; list-style: none; margin-right: 176px; }
+.nav__links { display: flex; gap: 34px; list-style: none; margin-right: 208px; }
 .nav__links a {
   font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
   position: relative; padding: 6px 0; transition: color 0.3s var(--ease);
@@ -406,6 +406,7 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
 html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay-row__meta:not(:has(span:not(.tag):not(.dot))) {
   display: none;
 }
+.essay-row[hidden] { display: none; }
 .essay-row h3 { font-size: clamp(26px, 3.4vw, 38px); color: var(--sand-100); transition: color 0.35s var(--ease); }
 .essay-row h3 a { color: inherit; }
 .essay-row:hover h3 { color: var(--gold-glow); }
@@ -560,7 +561,7 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
   html.menu-open .nav { transform: none; }
   .nav__links { margin-right: 0; }
   .nav__links a { display: block; padding: 18px 0; border-bottom: 1px solid var(--stone-700); font-size: 16px; }
-  .nav__toggle { display: flex; margin-right: 156px; }
+  .nav__toggle { display: flex; margin-right: 188px; }
 }
 @media (max-width: 540px) {
   .gallery { columns: 1; }
@@ -645,8 +646,8 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
 [data-theme="red-rising"] .theme-toggle__sun { opacity: 0.38; }
 [data-theme="red-rising"] .theme-toggle__star { opacity: 1; }
 [data-theme="red-rising"] .theme-toggle__label::before { content: "Space"; }
-.theme-toggle__tree { display: none; }
-[data-theme="forest"] .theme-toggle__tree { display: flex; }
+.theme-toggle__tree { display: flex; opacity: 0.38; }
+[data-theme="forest"] .theme-toggle__tree { opacity: 1; }
 [data-theme="forest"] .theme-toggle__sun,
 [data-theme="forest"] .theme-toggle__star { opacity: 0.38; }
 [data-theme="forest"] .theme-toggle__label::before { content: "Forest"; }
@@ -869,8 +870,7 @@ body:has(#gallery-photos):not(:has(#gallery-photos .gallery__item)) [data-filter
 }
 @media (max-width: 540px) {
   .theme-toggle { padding: 0 8px; letter-spacing: 0.06em; right: 8px; font-size: 10px; gap: 5px; }
-  .nav__toggle { margin-right: 152px; }
-  .essay-filter__btn { letter-spacing: 0.12em; padding: 10px 12px; }
+  .essay-filter__btn { letter-spacing: 0.06em; padding: 12px 10px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-theme="red-rising"] body { background-attachment: scroll; }
@@ -1023,15 +1023,6 @@ body:has(#gallery-photos):not(:has(#gallery-photos .gallery__item)) [data-filter
   color: #ddd4c2;
 }
 [data-theme="forest"] .reader__dot { color: #e4c56a; }
-@media (min-width: 901px) {
-  [data-theme="forest"] .nav__links { margin-right: 208px; }
-}
-@media (max-width: 900px) {
-  [data-theme="forest"] .nav__toggle { margin-right: 188px; }
-}
-@media (max-width: 540px) {
-  [data-theme="forest"] .nav__toggle { margin-right: 176px; }
-}
 @media (prefers-reduced-motion: reduce) {
   [data-theme="forest"] body { background-attachment: scroll; }
   [data-theme="forest"] body::after { animation: none; opacity: 0.75; }
@@ -1163,10 +1154,11 @@ body:has(#gallery-photos):not(:has(#gallery-photos .gallery__item)) [data-filter
   .theme-toggle { width: 44px; min-height: 44px; padding: 0; justify-content: center; gap: 0; top: 14px; right: 12px; }
   .theme-toggle__label,
   .theme-toggle__star,
+  .theme-toggle__tree,
   [data-theme="red-rising"] .theme-toggle__sun,
   [data-theme="forest"] .theme-toggle__sun,
   [data-theme="forest"] .theme-toggle__star { display: none; }
-  [data-theme="red-rising"] .theme-toggle__star { display: flex; }
-  .nav__toggle,
-  [data-theme="forest"] .nav__toggle { margin-right: 44px; padding: 14px 10px; }
+  [data-theme="red-rising"] .theme-toggle__star,
+  [data-theme="forest"] .theme-toggle__tree { display: flex; }
+  .nav__toggle { margin-right: 44px; padding: 14px 10px; }
 }

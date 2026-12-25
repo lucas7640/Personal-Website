@@ -307,8 +307,10 @@ h1, h2, h3, h4 {
 }
 .card__link::after { content: " →"; color: var(--gold); display: inline-block; transition: transform 0.35s var(--ease); }
 .card:hover .card__link::after { transform: translateX(6px); }
-.card__paths { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: auto; padding-top: 16px; position: relative; z-index: 1; }
-.card__paths .card__link { margin-top: 0; padding-top: 0; }
+.card__paths { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 16px; position: relative; z-index: 1; }
+.card__paths .card__link { margin-top: 0; padding-top: 0; letter-spacing: 0.13em; }
+.card h3 a { transition: color 0.3s var(--ease); }
+.card h3 a:hover { color: var(--gold-glow); }
 .card::after { pointer-events: none; }
 
 /* ---------- 09 · Epigraph ---------- */
@@ -633,7 +635,7 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
   text-transform: uppercase;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.theme-toggle:hover { background: var(--gold); color: var(--stone-900); border-color: var(--gold); }
+@media (hover: hover) { .theme-toggle:hover { background: var(--gold); color: var(--stone-900); border-color: var(--gold); } }
 .theme-toggle:focus-visible { outline: 2px solid var(--gold-glow); outline-offset: 3px; }
 .theme-toggle svg { display: block; }
 .theme-toggle__sun, .theme-toggle__star { display: flex; }
@@ -695,6 +697,25 @@ body:has(#gallery-photos):not(:has(#gallery-photos .gallery__item)) [data-subjec
 body:has(#gallery-photos):not(:has(#gallery-photos .gallery__item)) [data-filter="photos"] {
   display: none !important;
 }
+
+/* ---------- Next essay ---------- */
+.essay-next {
+  display: block; margin-top: 64px; padding: 26px 0 4px; border-top: var(--line);
+}
+.essay-next__label {
+  display: flex; align-items: center; gap: 14px; font-size: 12px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+}
+.essay-next__label .dot { width: 3px; height: 3px; background: var(--muted); border-radius: 50%; }
+.essay-next__label .tag { color: var(--muted); }
+.essay-next__title {
+  display: block; margin-top: 12px; font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 38px); line-height: 1.12; color: var(--sand-100);
+  transition: color 0.35s var(--ease);
+}
+.essay-next__title::after { content: " \2192"; color: var(--gold); }
+.essay-next:hover .essay-next__title { color: var(--gold-glow); }
+.essay-next:focus-visible { outline: 2px solid var(--gold-glow); outline-offset: 6px; }
 
 /* ---------- Essay page video ---------- */
 .essay-watch { margin-top: 56px; padding-top: 8px; }
@@ -1135,4 +1156,17 @@ body:has(#gallery-photos):not(:has(#gallery-photos .gallery__item)) [data-filter
 }
 @media (max-width: 540px) {
   .reader__btn { padding: 0 12px; letter-spacing: 0.08em; font-size: 10px; }
+}
+
+/* ---------- Theme button on phones: one icon, the theme on screen ---------- */
+@media (max-width: 540px) {
+  .theme-toggle { width: 44px; min-height: 44px; padding: 0; justify-content: center; gap: 0; top: 14px; right: 12px; }
+  .theme-toggle__label,
+  .theme-toggle__star,
+  [data-theme="red-rising"] .theme-toggle__sun,
+  [data-theme="forest"] .theme-toggle__sun,
+  [data-theme="forest"] .theme-toggle__star { display: none; }
+  [data-theme="red-rising"] .theme-toggle__star { display: flex; }
+  .nav__toggle,
+  [data-theme="forest"] .nav__toggle { margin-right: 44px; padding: 14px 10px; }
 }

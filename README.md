@@ -6,7 +6,7 @@ The channel is [Lux is the Way](https://www.youtube.com/@LuxistheWay).
 
 ## Pages
 
-- `index.html` — Home. Three wings (Videos, Essays, Drawings), three subjects (Physics, Metaphysics, Sci-Fi), the latest video, and two pieces that are not filed under a subject: Welcome to the Channel and Reading army CQ journal.
+- `index.html` — Home. The latest video, three wings (Videos, Essays, Images) with links to each subject, and two pieces that are not filed under a subject: Welcome to the Channel and Reading army CQ journal.
 - `videos.html` — Channel videos, split into Physics, Metaphysics, and Sci-Fi. Jump links sit under the page title.
 - `scripts.html` — Essay index. The nav label is Essays. Same three subjects, as its own list.
 - Essay pages — one HTML file per essay, flat in the root: `universe-timeline.html`, `fact-vs-truth.html`, `human-consciousness-bubbles.html`, `wake-up-dead-man.html`, `dune-wilderness-survival.html`, `duncan-mentats.html`, `howler-special-forces.html`, `pauls-prescience.html`, `miles-teg-golden-path.html`, `the-game-of-the-institute.html`, `gom-jabbar.html`, `butlerian-jihad.html`.
@@ -36,7 +36,7 @@ Paired today:
 | Paul's Prescience | Paul's Prescience |
 | Miles Teg: An Evolution of the Golden Path | Miles Teg: Evolution of the Golden Path |
 
-Wake Up Dead Man’s Perfect Reality Depiction has no video. Digital Time Machines, Fate Free Will and Quantum Physics, Golden Son Debrief, New to Red Rising, and Reading army CQ journal have no essay. The essays page can be filtered with All, Physics, Metaphysics, and Sci-Fi. A subject with no essays shows an empty line. Paired essay pages embed the video at the bottom.
+Wake Up Dead Man’s Perfect Reality Depiction has no video. Digital Time Machines, Fate Free Will and Quantum Physics, Golden Son Debrief, New to Red Rising, and Reading army CQ journal have no essay. Morning Star Debrief stays off the site on purpose. The essays page can be filtered with All, Physics, Metaphysics, and Sci-Fi. A subject with no essays shows an empty line. Paired essay pages embed the video at the bottom.
 
 ## Add a video
 
@@ -47,5 +47,9 @@ Click-to-play uses `div.video-embed[data-yt=ID]`. `main.js` swaps the thumbnail 
 ## Add an essay
 
 Add `your-essay.html` in the repo root, matching an existing essay page. Then copy an `.essay-row` into the right subject in `scripts.html`. Add a "Watch the video" link only when a public companion video exists, and point that link at the video, not at `videos.html`.
+
+Each essay ends with a `.essay-next` link to the next one in `scripts.html` order, and the last links back to the first. When you add an essay, set its link and update the one before it.
+
+The tags above the stylesheet link set the tab icon and the share preview. Give each page its own `og:title`, `og:description` and `og:url`. Essays with a video use its thumbnail as `og:image`; every other page uses `share-card.jpg`.
 
 Shared classes: `.section`, `.section__head`, `.video-grid`, `.video-card`, `.essays`, `.essay-row`, `.tag`.

@@ -36,7 +36,7 @@ Paired today:
 | Paul's Prescience | Paul's Prescience |
 | Miles Teg: An Evolution of the Golden Path | Miles Teg: Evolution of the Golden Path |
 
-Wake Up Dead Man’s Perfect Reality Depiction has no video. Digital Time Machines, Fate Free Will and Quantum Physics, New to Red Rising, and Reading army CQ journal have no essay. Morning Star Debrief and Golden Son Debrief stay off the site on purpose. The essays page can be filtered with All, Physics, Metaphysics, and Sci-Fi. A subject with no essays shows an empty line. Paired essay pages embed the video at the bottom.
+Wake Up Dead Man’s Perfect Reality Depiction has no video. Digital Time Machines, Fate Free Will and Quantum Physics, and Reading army CQ journal have no essay. Morning Star Debrief, Golden Son Debrief, and New to Red Rising Rant stay off the site on purpose. The essays page can be filtered with All, Physics, Metaphysics, and Sci-Fi. A subject with no essays shows an empty line. Paired essay pages embed the video at the bottom.
 
 ## Add a video
 

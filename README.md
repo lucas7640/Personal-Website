@@ -7,7 +7,7 @@ The channel is [Lux is the Way](https://www.youtube.com/@LuxistheWay).
 ## Pages
 
 - `index.html` — Home. The latest video, three wings (Videos, Essays, Images) with links to each subject, and a closing quote.
-- `videos.html` — Channel videos, split into Physics, Metaphysics, and Sci-Fi. Jump links sit under the page title.
+- `videos.html` — Channel videos, split into Sci-Fi, Physics, and Metaphysics. Jump links sit under the page title.
 - `scripts.html` — Essay index. The nav label is Essays. Same three subjects, as its own list.
 - Essay pages — one HTML file per essay, flat in the root: `universe-timeline.html`, `fact-vs-truth.html`, `human-consciousness-bubbles.html`, `wake-up-dead-man.html`, `dune-wilderness-survival.html`, `duncan-mentats.html`, `howler-special-forces.html`, `pauls-prescience.html`, `miles-teg-golden-path.html`, `the-game-of-the-institute.html`, `gom-jabbar.html`, `butlerian-jihad.html`.
 - `art.html` — Drawings.

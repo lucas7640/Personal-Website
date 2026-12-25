@@ -431,6 +431,8 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
 .article h1 { font-size: clamp(38px, 6vw, 70px); color: var(--sand-100); margin-bottom: 30px; }
 .article__body { font-size: 19px; line-height: 1.85; color: var(--sand-300); }
 .article__body p { margin-bottom: 26px; }
+/* Long source links wrap, so they cannot push the page wider than a phone. */
+.article__body { overflow-wrap: anywhere; }
 .article__body > p:first-of-type::first-letter {
   font-family: var(--serif); font-size: 4.2em; line-height: 0.82;
   float: left; padding: 8px 14px 0 0; color: var(--gold);
@@ -546,9 +548,14 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
     height: calc(100vh - 72px); height: calc(100dvh - 72px);
     z-index: 60; overflow-y: auto; flex-direction: column; gap: 0;
     background: var(--stone-900); padding: 24px 28px 40px;
-    transform: translateX(100%); transition: transform 0.4s var(--ease);
+    transform: translateX(100%); visibility: hidden;
+    transition: transform 0.4s var(--ease), visibility 0s linear 0.4s;
+    overscroll-behavior: contain;
   }
-  .nav__links.is-open { transform: none; }
+  .nav__links.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+  /* Menu open: the page behind it stays still and the top bar stays put. */
+  html.menu-open { overflow: hidden; }
+  html.menu-open .nav { transform: none; }
   .nav__links { margin-right: 0; }
   .nav__links a { display: block; padding: 18px 0; border-bottom: 1px solid var(--stone-700); font-size: 16px; }
   .nav__toggle { display: flex; margin-right: 156px; }

@@ -140,7 +140,7 @@
       var p = el.parentElement;
       if (!groups.has(p)) groups.set(p, 0);
       var n = groups.get(p);
-      el.style.setProperty('--d', (n * 0.12) + 's');
+      el.style.setProperty('--d', (Math.min(n, 3) * 0.12) + 's');  /* long lists do not lag */
       groups.set(p, n + 1);
     });
     var io = new IntersectionObserver(function (entries) {

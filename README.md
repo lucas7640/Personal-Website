@@ -25,14 +25,14 @@ Paired today:
 | Universe Timeline | Simple Science Timeline of The Universe |
 | Fact vs Truth | Fact vs Truth |
 | Dune's Wilderness Survival Tactics | Dune's Wilderness Survival Tactics |
-| Duncan's New Abilities and Dune Philosophy | Duncan's New Abilities and Mentat Philosophy |
+| The Last Duncan Idaho, Becoming Mentat | Duncan's New Abilities and Mentat Philosophy |
 | The Game of the Institute | The Institute of the Golds |
 | Gom Jabbar | Gom Jabbar and Human Agency |
 | Butlerian Jihad | Butlerian Jihad and the AI Revolution |
 | Human Consciousness Bubbles | Human Consciousness Bubbles |
 | Howler Special Forces | The Howlers |
 | Paul's Prescience | Paul's Prescience |
-| Miles Teg: An Evolution of the Golden Path | Miles Teg: Evolution of the Golden Path |
+| Miles Teg, Evolution of the Golden Path | Miles Teg: Evolution of the Golden Path |
 
 Wake Up Dead Man’s Perfect Reality Depiction has no video. The essays page can be filtered with All, Physics, Metaphysics, and Sci-Fi. Paired essay pages embed the video at the bottom.
 

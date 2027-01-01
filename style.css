@@ -518,7 +518,7 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
 .footer__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
 .footer__brand { font-family: var(--serif); font-size: 22px; color: var(--sand-100); letter-spacing: 0.06em; }
 .footer__motto { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 17px; }
-.footer__links { display: flex; gap: 22px; list-style: none; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; }
 .footer__links a { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); transition: color 0.3s; }
 .footer__links a:hover { color: var(--sand-100); }
 
@@ -568,6 +568,8 @@ html[data-subject-filter]:not([data-subject-filter="all"]) [data-subject] .essay
   .container { padding: 0 20px; }
   .card { padding: 22px 20px 18px; }
   .cards { gap: 16px; }
+  .footer__links { gap: 10px 14px; }
+  .footer__links a { letter-spacing: 0.08em; }
 }
 
 /* ---------- Subject jump (Physics / Metaphysics / Sci-Fi) ---------- */
@@ -717,6 +719,16 @@ body:has(#gallery-photos):not(:has(#gallery-photos .gallery__item)) [data-filter
 .essay-next__title::after { content: " \2192"; color: var(--gold); }
 .essay-next:hover .essay-next__title { color: var(--gold-glow); }
 .essay-next:focus-visible { outline: 2px solid var(--gold-glow); outline-offset: 6px; }
+
+/* ---------- Essay page Substack link ---------- */
+.essay-substack {
+  display: inline-block; margin-top: 32px; font-size: 12px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+  transition: color 0.3s var(--ease);
+}
+.essay-substack::after { content: " \2192"; }
+.essay-substack:hover { color: var(--gold-glow); }
+.essay-substack:focus-visible { outline: 2px solid var(--gold-glow); outline-offset: 6px; }
 
 /* ---------- Essay page video ---------- */
 .essay-watch { margin-top: 56px; padding-top: 8px; }
